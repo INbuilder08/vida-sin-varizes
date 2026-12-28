@@ -1,0 +1,6 @@
+{
+  "name": "Vida Sin Várices — Leg Comfort Tea Quiz",
+  "description": "A private 2-minute quiz delivering a personalised herbal tea routine and digital wellness guide for tired, heavy legs.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

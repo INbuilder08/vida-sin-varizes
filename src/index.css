@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #F1F6F3;
+  --color-surface: #FFFFFF;
+  --color-ink: #14261F;
+  --color-ink-muted: #425950;
+  --color-leaf: #1F5A45;
+  --color-leaf-dark: #164433;
+  --color-rooibos: #B0462B;
+  --color-rooibos-dark: #8E3720;
+  --color-water: #CFE6E8;
+  --color-water-soft: #E5F1F2;
+  --color-line: #D4E0DA;
+
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Atkinson Hyperlegible", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  button, a, input, select {
+    font-family: inherit;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-leaf);
+    outline-offset: 2px;
+  }
+}
+
+@keyframes gentleFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes steamFloat {
+  0%, 100% {
+    opacity: 0.25;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 0.7;
+    transform: translateY(-4px);
+  }
+}
+
+.animate-fade-in {
+  animation: gentleFadeIn 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-steam-1 {
+  animation: steamFloat 2.4s ease-in-out infinite;
+}
+
+.animate-steam-2 {
+  animation: steamFloat 2.4s ease-in-out 0.6s infinite;
+}
+
+.animate-steam-3 {
+  animation: steamFloat 2.4s ease-in-out 1.2s infinite;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in,
+  .animate-steam-1,
+  .animate-steam-2,
+  .animate-steam-3 {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
